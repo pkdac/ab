@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园来访预约</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #e0e7ff, #dbeafe);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 16px;
+    }
+
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      padding: 36px 32px 32px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 24px;
+      color: #1e3a5f;
+      margin-bottom: 6px;
+      letter-spacing: 2px;
+    }
+
+    .sub {
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 26px;
+      letter-spacing: 1px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    label .req {
+      color: #e53e3e;
+      margin-left: 2px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #333;
+      background: #fafafa;
+      transition: border 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 72px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 18px;
+      padding-top: 4px;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #444;
+      cursor: pointer;
+    }
+
+    .radio-group input[type="radio"] {
+      width: auto;
+      accent-color: #3b82f6;
+    }
+
+    .btn {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59,130,246,0.3);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #bbb;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🏫 校园来访预约</h1>
+    <p class="sub">请如实填写信息，提交后等待审核</p>
+
+    <form onsubmit="event.preventDefault(); alert('预约已提交（演示）');">
+      <div class="form-grid">
+
+        <!-- 姓名 -->
+        <div class="full">
+          <label>姓名 <span class="req">*</span></label>
+          <input type="text" placeholder="请输入姓名" required>
+        </div>
+
+        <!-- 性别 -->
+        <div class="full">
+          <label>性别 <span class="req">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="是" checked> 是</label>
+            <label><input type="radio" name="gender" value="否"> 否</label>
+          </div>
+        </div>
+
+        <!-- 手机 -->
+        <div>
+          <label>手机 <span class="req">*</span></label>
+          <input type="tel" placeholder="请输入手机号" required>
+        </div>
+
+        <!-- 身份证号 -->
+        <div>
+          <label>身份证号 <span class="req">*</span></label>
+          <input type="text" placeholder="18 位身份证号" required>
+        </div>
+
+        <!-- 同行人姓名 -->
+        <div>
+          <label>同行人姓名</label>
+          <input type="text" placeholder="选填">
+        </div>
+
+        <!-- 车辆号牌 -->
+        <div>
+          <label>车辆号牌</label>
+          <input type="text" placeholder="如 粤B·12345">
+        </div>
+
+        <!-- 来访日期 -->
+        <div>
+          <label>来访日期 <span class="req">*</span></label>
+          <input type="date" required>
+        </div>
+
+        <!-- 来访时间 -->
+        <div>
+          <label>来访时间 <span class="req">*</span></label>
+          <input type="time" required>
+        </div>
+
+        <!-- 来访原因 -->
+        <div class="full">
+          <label>来访原因 <span class="req">*</span></label>
+          <select required>
+            <option value="">请选择</option>
+            <option>公务</option>
+            <option>会友</option>
+            <option>游玩</option>
+            <option>考试</option>
+            <option>培训</option>
+          </select>
+        </div>
+
+        <!-- 其他说明 -->
+        <div class="full">
+          <label>其他说明</label>
+          <textarea placeholder="如需补充说明，请在此填写…"></textarea>
+        </div>
+
+        <!-- 提交 -->
+        <button class="btn">提 交 预 约</button>
+      </div>
+    </form>
+
+    <div class="footer">学校来访预约登记 · 请确保信息真实有效</div>
+  </div>
+</body>
+</html>
